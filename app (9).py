@@ -1475,10 +1475,11 @@ elif page == "Analyze Customer":
                 "should have 0 total charges. Please correct the values and try again."
             )
             st.stop()
-        elif tenure > 0 and total_charges <= 0:
+        elif tenure > 0 and total_charges < monthly_charges:
             st.error(
-                "Invalid Total Charges: a customer with existing tenure must have "
-                "positive total charges. Please enter the customer's accumulated charges."
+                "Invalid Total Charges: for a customer with existing tenure, "
+                "Total Charges should not be less than one month's Monthly Charges. "
+                "Please enter the correct accumulated billing amount."
             )
             st.stop()
         else:
