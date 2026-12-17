@@ -1464,73 +1464,91 @@ elif page == "Analyze Customer":
         )
 
     if submitted:
+        # Clear any previous result so invalid input cannot leave a stale report visible.
+        st.session_state.last_prediction = None
 
-        customer = pd.DataFrame([{
-            "gender": gender,
-            "SeniorCitizen": senior,
-            "Partner": partner,
-            "Dependents": dependents,
-            "tenure": tenure,
-            "PhoneService": phone,
-            "MultipleLines": multiple_lines,
-            "InternetService": internet,
-            "OnlineSecurity": online_security,
-            "OnlineBackup": online_backup,
-            "DeviceProtection": device_protection,
-            "TechSupport": tech_support,
-            "StreamingTV": streaming_tv,
-            "StreamingMovies": streaming_movies,
-            "Contract": contract,
-            "PaperlessBilling": paperless,
-            "PaymentMethod": payment,
-            "MonthlyCharges": monthly_charges,
-            "TotalCharges": total_charges
-        }])
-
-        try:
-
-            probabilities = model.predict_proba(customer)[0]
-
-            classes = list(model.classes_)
-
-            churn_index = classes.index(1)
-            churn_probability = float(
-                probabilities[churn_index]
+        # Telco records with zero tenure should have zero total charges.
+        # Customers with an existing tenure should have positive total charges.
+        if tenure == 0 and total_charges > 0:
+            st.error(
+                "Invalid billing information: a customer with 0 months of tenure "
+                "should have 0 total charges. Please correct the values and try again."
             )
-
-            prediction = (
-                1 if churn_probability >= threshold else 0
+            st.stop()
+        elif tenure > 0 and total_charges <= 0:
+            st.error(
+                "Invalid Total Charges: a customer with existing tenure must have "
+                "positive total charges. Please enter the customer's accumulated charges."
             )
+            st.stop()
+        else:
 
-            status = (
-                "Likely to Churn"
-                if prediction == 1
-                else "Likely to Stay"
-            )
-
-            st.session_state.last_prediction = {
-                "status": status,
-                "prediction": prediction,
-                "churn_probability": churn_probability,
-                "stay_probability": 1 - churn_probability,
-                "threshold": threshold
-            }
-
-            st.session_state.prediction_history.append({
-                "Prediction": status,
-                "Churn Probability": round(
-                    churn_probability * 100, 2
-                ),
-                "Stay Probability": round(
-                    (1 - churn_probability) * 100, 2
-                ),
+            customer = pd.DataFrame([{
+                "gender": gender,
+                "SeniorCitizen": senior,
+                "Partner": partner,
+                "Dependents": dependents,
+                "tenure": tenure,
+                "PhoneService": phone,
+                "MultipleLines": multiple_lines,
+                "InternetService": internet,
+                "OnlineSecurity": online_security,
+                "OnlineBackup": online_backup,
+                "DeviceProtection": device_protection,
+                "TechSupport": tech_support,
+                "StreamingTV": streaming_tv,
+                "StreamingMovies": streaming_movies,
                 "Contract": contract,
-                "Tenure": tenure,
-                "Monthly Charges": monthly_charges
-            })
+                "PaperlessBilling": paperless,
+                "PaymentMethod": payment,
+                "MonthlyCharges": monthly_charges,
+                "TotalCharges": total_charges
+            }])
 
-        except Exception as error:
-            st.error(f"Prediction failed: {error}")
+            try:
+
+                probabilities = model.predict_proba(customer)[0]
+
+                classes = list(model.classes_)
+
+                churn_index = classes.index(1)
+                churn_probability = float(
+                    probabilities[churn_index]
+                )
+
+                prediction = (
+                    1 if churn_probability >= threshold else 0
+                )
+
+                status = (
+                    "Likely to Churn"
+                    if prediction == 1
+                    else "Likely to Stay"
+                )
+
+                st.session_state.last_prediction = {
+                    "status": status,
+                    "prediction": prediction,
+                    "churn_probability": churn_probability,
+                    "stay_probability": 1 - churn_probability,
+                    "threshold": threshold
+                }
+
+                st.session_state.prediction_history.append({
+                    "Prediction": status,
+                    "Churn Probability": round(
+                        churn_probability * 100, 2
+                    ),
+                    "Stay Probability": round(
+                        (1 - churn_probability) * 100, 2
+                    ),
+                    "Contract": contract,
+                    "Tenure": tenure,
+                    "Monthly Charges": monthly_charges
+                })
+
+            except Exception as error:
+                st.error(f"Prediction failed: {error}")
 
     # --------------------------------------------------
     # ENHANCED PREDICTION RESULT
