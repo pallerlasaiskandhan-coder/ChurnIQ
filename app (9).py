@@ -26,29 +26,29 @@ DATASET_PATH = BASE_DIR / "WA_Fn-UseC_-Telco-Customer-Churn.csv"
 
 
 # --------------------------------------------------
-# 2. DARK THEME DESIGN
+# 2. MIDNIGHT INDIGO THEME DESIGN
 # --------------------------------------------------
 
 st.markdown("""
 <style>
-@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&display=swap');
 
 html, body, [class*="css"] {
-    font-family: 'Inter', sans-serif;
+    font-family: 'DM Sans', sans-serif;
 }
 
 .stApp {
-    background: #0B1120;
-    color: #E5EAF3;
+    background: #0B1020;
+    color: #EEF3FF;
 }
 
 [data-testid="stSidebar"] {
-    background: #111A2B;
-    border-right: 1px solid #26344A;
+    background: #111A2D;
+    border-right: 1px solid #263550;
 }
 
 [data-testid="stSidebar"] * {
-    color: #DCE5F2;
+    color: #DCE6F8;
 }
 
 .block-container {
@@ -58,56 +58,56 @@ html, body, [class*="css"] {
 }
 
 h1, h2, h3 {
-    color: #F4F7FC !important;
+    color: #F4F6FF !important;
     font-weight: 700 !important;
 }
 
 p, label, .stMarkdown {
-    color: #B8C4D8;
+    color: #B8C6DD;
 }
 
 div[data-testid="stMetric"] {
-    background: #141F32;
-    border: 1px solid #263750;
+    background: #151F35;
+    border: 1px solid #2C3A56;
     padding: 20px;
     border-radius: 13px;
 }
 
 div[data-testid="stMetricLabel"] {
-    color: #A9B8CE;
+    color: #AAB9D2;
 }
 
 div[data-testid="stMetricValue"] {
-    color: #F4F7FC;
+    color: #F4F6FF;
 }
 
 div[data-testid="stMetricDelta"] {
-    color: #55D6A5;
+    color: #55D6C2;
 }
 
 div[data-testid="stForm"] {
-    background: #141F32;
+    background: #151F35;
     padding: 22px;
-    border: 1px solid #263750;
+    border: 1px solid #2C3A56;
     border-radius: 14px;
 }
 
 .stTextInput input,
 .stNumberInput input,
 .stSelectbox div[data-baseweb="select"] {
-    background: #101A2B;
-    color: #F4F7FC;
+    background: #10192C;
+    color: #F4F6FF;
 }
 
 /* Main prediction button */
 [data-testid="stFormSubmitButton"] button {
-    background: linear-gradient(135deg, #2563EB, #3978F6) !important;
+    background: linear-gradient(135deg, #7967E8, #9585FF) !important;
     color: #FFFFFF !important;
     opacity: 1 !important;
     font-size: 16px !important;
     font-weight: 700 !important;
     letter-spacing: 0.4px;
-    border: 1px solid #5594FF !important;
+    border: 1px solid #B9B0FF !important;
     border-radius: 10px !important;
     min-height: 52px;
     box-shadow: 0 4px 14px rgba(37, 99, 235, 0.25);
@@ -123,8 +123,8 @@ div[data-testid="stForm"] {
 
 /* Hover effect */
 [data-testid="stFormSubmitButton"] button:hover {
-    background: linear-gradient(135deg, #1D4ED8, #2563EB) !important;
-    border-color: #80AEFF !important;
+    background: linear-gradient(135deg, #6553D6, #7967E8) !important;
+    border-color: #C7C0FF !important;
     box-shadow: 0 6px 20px rgba(37, 99, 235, 0.4);
     transform: translateY(-2px);
 }
@@ -136,26 +136,26 @@ div[data-testid="stForm"] {
 
 .stButton button:hover,
 .stFormSubmitButton button:hover {
-    background: #2864DB;
+    background: #7967E8;
     color: white;
 }
 
 [data-testid="stDataFrame"] {
-    border: 1px solid #263750;
+    border: 1px solid #2C3A56;
     border-radius: 10px;
 }
 
 hr {
-    border-color: #263750;
+    border-color: #2C3A56;
 }
 
 .small-muted {
-    color: #8FA1BB;
+    color: #94A6C4;
     font-size: 13px;
 }
 
 .section-heading {
-    color: #F4F7FC;
+    color: #F4F6FF;
     font-size: 19px;
     font-weight: 700;
     margin-top: 12px;
@@ -163,8 +163,8 @@ hr {
 }
 
 .result-panel {
-    background: #141F32;
-    border: 1px solid #263750;
+    background: #151F35;
+    border: 1px solid #2C3A56;
     border-radius: 14px;
     padding: 22px;
     margin-top: 18px;
@@ -172,15 +172,15 @@ hr {
 /* Prediction result design */
 
 .result-hero {
-    background: linear-gradient(120deg, #172943, #142238);
-    border: 1px solid #2B4262;
+    background: linear-gradient(120deg, #1B2944, #172640);
+    border: 1px solid #354765;
     border-radius: 16px;
     padding: 25px;
     margin: 15px 0 22px 0;
 }
 
 .result-label {
-    color: #91A7C5;
+    color: #A7B7D1;
     font-size: 12px;
     font-weight: 700;
     letter-spacing: 1.5px;
@@ -194,21 +194,21 @@ hr {
 }
 
 .result-description {
-    color: #A9B9CF;
+    color: #B5C4DC;
     font-size: 14px;
     margin-top: 8px;
 }
 
 .probability-card {
-    background: #141F32;
-    border: 1px solid #293C56;
+    background: #151F35;
+    border: 1px solid #30405E;
     border-radius: 14px;
     padding: 20px;
     min-height: 125px;
 }
 
 .probability-label {
-    color: #A6B7CE;
+    color: #B5C4DC;
     font-size: 13px;
     font-weight: 600;
 }
@@ -221,14 +221,14 @@ hr {
 }
 
 .probability-note {
-    color: #8296B3;
+    color: #91A4C2;
     font-size: 12px;
     margin-top: 5px;
 }
 
 .result-section {
-    background: #141F32;
-    border: 1px solid #293C56;
+    background: #151F35;
+    border: 1px solid #30405E;
     border-radius: 14px;
     padding: 20px;
     margin-top: 18px;
@@ -238,9 +238,9 @@ hr {
 
 [data-testid="stSidebar"] {
     background:
-        radial-gradient(ellipse at 12% 0%, rgba(45, 110, 210, 0.20), transparent 38%),
+        radial-gradient(ellipse at 12% 0%, rgba(169, 111, 69, 0.16), transparent 38%),
         linear-gradient(180deg, #101C31 0%, #0B1424 100%) !important;
-    border-right: 1px solid #263B5A;
+    border-right: 1px solid #2C3A56;
 }
 
 [data-testid="stSidebar"] > div:first-child {
@@ -253,7 +253,7 @@ hr {
 
 [data-testid="stSidebar"] div[role="radiogroup"] label {
     background: rgba(18, 32, 53, 0.58);
-    border: 1px solid rgba(76, 105, 145, 0.20);
+    border: 1px solid rgba(150, 139, 116, 0.22);
     border-radius: 12px;
     padding: 11px 13px;
     min-height: 45px;
@@ -265,19 +265,19 @@ hr {
 }
 
 [data-testid="stSidebar"] div[role="radiogroup"] label p {
-    color: #A9B9CF !important;
+    color: #B5C4DC !important;
     font-size: 13px;
     font-weight: 600;
 }
 
 [data-testid="stSidebar"] div[role="radiogroup"] label:hover {
-    background: rgba(40, 67, 103, 0.72);
+    background: rgba(76, 72, 59, 0.72);
     border-color: #42699C;
     transform: translateX(2px);
 }
 
 [data-testid="stSidebar"] div[role="radiogroup"] label:has(input:checked) {
-    background: linear-gradient(100deg, rgba(37, 99, 235, 0.30), rgba(20, 48, 83, 0.82));
+    background: linear-gradient(100deg, rgba(169, 111, 69, 0.22), rgba(48, 49, 41, 0.92));
     border: 1px solid #477FC5;
     box-shadow: inset 3px 0 0 #66B5FF, 0 5px 18px rgba(13, 83, 180, 0.12);
 }
@@ -338,12 +338,12 @@ hr {
     color: #FFFFFF;
     font-size: 22px;
     font-weight: 800;
-    background: linear-gradient(140deg, #5CB8FF, #4267F5 70%);
+    background: linear-gradient(140deg, #A294FF, #9585FF 70%);
     box-shadow: 0 5px 18px rgba(53, 120, 255, 0.35);
 }
 
 .brand-name {
-    color: #F7FAFF;
+    color: #F4F6FF;
     font-size: 22px;
     line-height: 1.1;
     font-weight: 800;
@@ -351,7 +351,7 @@ hr {
 }
 
 .brand-tagline {
-    color: #B5C9E5;
+    color: #C1CDE0;
     font-size: 11px;
     line-height: 1.45;
     margin-top: 13px;
@@ -363,7 +363,7 @@ hr {
     display: inline-flex;
     align-items: center;
     gap: 6px;
-    color: #A9E8D0;
+    color: #9AF0E2;
     background: rgba(30, 160, 117, 0.13);
     border: 1px solid rgba(76, 205, 160, 0.24);
     border-radius: 20px;
@@ -377,13 +377,13 @@ hr {
 .brand-dot {
     width: 6px;
     height: 6px;
-    background: #4BD6A2;
+    background: #55D6C2;
     border-radius: 50%;
-    box-shadow: 0 0 9px #4BD6A2;
+    box-shadow: 0 0 9px #55D6C2;
 }
 
 .sidebar-section-label {
-    color: #718BAE;
+    color: #91A4C2;
     font-size: 10px;
     font-weight: 800;
     letter-spacing: 1.7px;
@@ -396,16 +396,22 @@ hr {
 /* ===== PREMIUM BILLING ESTIMATE CARD ===== */
 .billing-estimate-card {
     position: relative;
+    width: 100%;
+    box-sizing: border-box;
     overflow: hidden;
     margin-top: 7px;
     padding: 19px 20px 17px;
     min-height: 195px;
-    border: 1px solid rgba(82, 164, 222, 0.42);
+    border: 1px solid rgba(121, 103, 232, 0.42);
     border-radius: 17px;
     background:
-        radial-gradient(circle at 95% 0%, rgba(50, 190, 170, 0.18), transparent 34%),
-        linear-gradient(135deg, #172D49 0%, #14243B 52%, #102C3A 100%);
+        radial-gradient(circle at 95% 0%, rgba(85, 214, 194, 0.16), transparent 34%),
+        linear-gradient(135deg, #172640 0%, #172640 52%, #1B3150 100%);
     box-shadow: 0 12px 30px rgba(0, 0, 0, 0.18), inset 0 1px 0 rgba(255,255,255,0.04);
+}
+.billing-estimate-card-full {
+    margin-top: 18px;
+    margin-bottom: 4px;
 }
 .billing-card-top {
     display: flex;
@@ -414,13 +420,13 @@ hr {
     gap: 12px;
 }
 .billing-eyebrow {
-    color: #83C9E9;
+    color: #B8AEFF;
     font-size: 9px;
     font-weight: 800;
     letter-spacing: 1.55px;
 }
 .billing-card-title {
-    color: #D9E8F7;
+    color: #D8E2F5;
     font-size: 13px;
     font-weight: 600;
     margin-top: 5px;
@@ -431,16 +437,16 @@ hr {
     justify-content: center;
     width: 39px;
     height: 39px;
-    border: 1px solid rgba(106, 205, 210, 0.38);
+    border: 1px solid rgba(85, 214, 194, 0.38);
     border-radius: 12px;
-    color: #83E3D0;
+    color: #55D6C2;
     font-size: 23px;
     font-weight: 700;
-    background: rgba(38, 135, 145, 0.17);
+    background: rgba(85, 214, 194, 0.12);
     box-shadow: 0 0 22px rgba(53, 205, 181, 0.10);
 }
 .billing-amount {
-    color: #66E0BD;
+    color: #55D6C2;
     font-size: clamp(27px, 3vw, 36px);
     line-height: 1.15;
     font-weight: 800;
@@ -449,7 +455,7 @@ hr {
     text-shadow: 0 0 22px rgba(74, 220, 183, 0.16);
 }
 .billing-card-note {
-    color: #9FB5CA;
+    color: #AAB9D2;
     font-size: 10px;
     margin-top: 4px;
 }
@@ -462,17 +468,17 @@ hr {
     display: flex;
     align-items: center;
     gap: 8px;
-    color: #D4E5F3;
+    color: #D4DDF0;
     font-size: 11px;
     font-weight: 600;
 }
 .billing-multiply {
-    color: #63D9C0;
+    color: #55D6C2;
     font-size: 14px;
     font-weight: 800;
 }
 .billing-formula {
-    color: #91A9C2;
+    color: #A7B7D1;
     font-size: 10px;
     margin-top: 5px;
 }
@@ -480,7 +486,7 @@ hr {
     display: flex;
     align-items: center;
     gap: 7px;
-    color: #6BDDBB;
+    color: #55D6C2;
     font-size: 8px;
     font-weight: 800;
     letter-spacing: 1.05px;
@@ -490,7 +496,7 @@ hr {
     width: 7px;
     height: 7px;
     border-radius: 50%;
-    background: #55DDB5;
+    background: #55D6C2;
     box-shadow: 0 0 10px rgba(85, 221, 181, 0.7);
 }
 @media (max-width: 700px) {
@@ -629,7 +635,7 @@ with st.sidebar:
 
     st.markdown("---")
     st.markdown(
-        '<div style="text-align:center;color:#647D9F;font-size:10px;'
+        '<div style="text-align:center;color:#91A4C2;font-size:10px;'
         'letter-spacing:1px;padding:2px 0 8px 0;">CHURNIQ • BUILT FOR ML EXPLORATION</div>',
         unsafe_allow_html=True
     )
@@ -856,8 +862,8 @@ if page == "Custom ML Studio":
                     color="Count", color_continuous_scale="Blues"
                 )
                 fig_target.update_layout(
-                    paper_bgcolor="#141F32", plot_bgcolor="#141F32",
-                    font_color="#DCE5F2", margin=dict(l=20, r=20, t=50, b=20)
+                    paper_bgcolor="#151F35", plot_bgcolor="#151F35",
+                    font_color="#DCE6F8", margin=dict(l=20, r=20, t=50, b=20)
                 )
                 st.plotly_chart(fig_target, use_container_width=True)
 
@@ -1112,7 +1118,7 @@ if page == "Custom ML Studio":
                     labels=dict(x="Predicted", y="Actual", color="Count"),
                     title="Confusion Matrix", color_continuous_scale="Blues"
                 )
-                fig_cm.update_layout(paper_bgcolor="#141F32", plot_bgcolor="#141F32", font_color="#DCE5F2")
+                fig_cm.update_layout(paper_bgcolor="#151F35", plot_bgcolor="#151F35", font_color="#DCE6F8")
                 st.plotly_chart(fig_cm, use_container_width=True)
 
         csv_bytes = custom_df.to_csv(index=False).encode("utf-8")
@@ -1176,11 +1182,11 @@ if dataset is not None:
 # --------------------------------------------------
 
 CHART_LAYOUT = {
-    "paper_bgcolor": "#141F32",
-    "plot_bgcolor": "#141F32",
-    "font": {"color": "#DCE5F2"},
+    "paper_bgcolor": "#151F35",
+    "plot_bgcolor": "#151F35",
+    "font": {"color": "#DCE6F8"},
     "margin": {"l": 20, "r": 20, "t": 45, "b": 20},
-    "legend": {"font": {"color": "#DCE5F2"}}
+    "legend": {"font": {"color": "#DCE6F8"}}
 }
 
 
@@ -1199,34 +1205,34 @@ if page == "Overview":
         padding: 30px 32px;
         border-radius: 22px;
         border: 1px solid rgba(91, 145, 220, .30);
-        background: radial-gradient(circle at 88% 15%, rgba(53, 125, 235, .28), transparent 28%),
-                    radial-gradient(circle at 72% 100%, rgba(31, 190, 160, .12), transparent 30%),
-                    linear-gradient(120deg, #14243B 0%, #101C30 58%, #142A43 100%);
+        background: radial-gradient(circle at 88% 15%, rgba(169, 111, 69, .18), transparent 28%),
+                    radial-gradient(circle at 72% 100%, rgba(145, 167, 138, .12), transparent 30%),
+                    linear-gradient(120deg, #172640 0%, #121D32 58%, #172640 100%);
         box-shadow: 0 16px 38px rgba(0,0,0,.18);
         margin: 4px 0 24px 0;
     }
-    .ca-eyebrow { color:#75B9FF; font-size:11px; font-weight:800; letter-spacing:2px; text-transform:uppercase; }
-    .ca-title { color:#F7FAFF; font-size:34px; line-height:1.15; font-weight:800; letter-spacing:-1.2px; margin:9px 0 8px 0; }
-    .ca-subtitle { color:#AFC1D9; font-size:14px; max-width:680px; line-height:1.65; }
+    .ca-eyebrow { color:#A294FF; font-size:11px; font-weight:800; letter-spacing:2px; text-transform:uppercase; }
+    .ca-title { color:#F4F6FF; font-size:34px; line-height:1.15; font-weight:800; letter-spacing:-1.2px; margin:9px 0 8px 0; }
+    .ca-subtitle { color:#B8C6DD; font-size:14px; max-width:680px; line-height:1.65; }
     .ca-live { display:inline-flex; align-items:center; gap:8px; margin-top:18px; padding:7px 11px; border-radius:30px;
         background:rgba(40,190,145,.12); border:1px solid rgba(72,211,169,.25); color:#8DE6C6; font-size:11px; font-weight:700; letter-spacing:.5px; }
-    .ca-live-dot { width:7px; height:7px; border-radius:50%; background:#48D6A5; box-shadow:0 0 10px #48D6A5; }
+    .ca-live-dot { width:7px; height:7px; border-radius:50%; background:#55D6C2; box-shadow:0 0 10px #55D6C2; }
     .ca-kpi-grid { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:14px; margin:0 0 22px 0; }
     .ca-kpi { position:relative; overflow:hidden; min-height:135px; padding:19px 20px 17px; border-radius:17px;
-        background:linear-gradient(145deg,#17263C,#121E31); border:1px solid #2B405D; box-shadow:0 9px 22px rgba(0,0,0,.13); }
+        background:linear-gradient(145deg,#172640,#172640); border:1px solid #30405E; box-shadow:0 9px 22px rgba(0,0,0,.13); }
     .ca-kpi:after { content:''; position:absolute; width:95px; height:95px; right:-35px; top:-40px; border-radius:50%; background:var(--glow); opacity:.12; }
-    .ca-kpi-top { display:flex; align-items:center; justify-content:space-between; gap:8px; color:#A9BBD2; font-size:12px; font-weight:600; }
+    .ca-kpi-top { display:flex; align-items:center; justify-content:space-between; gap:8px; color:#B8C8E4; font-size:12px; font-weight:600; }
     .ca-kpi-icon { display:flex; align-items:center; justify-content:center; width:31px; height:31px; border-radius:10px; background:var(--icon-bg); color:var(--accent); font-size:16px; }
-    .ca-kpi-value { color:#F6F9FF; font-size:29px; font-weight:800; letter-spacing:-.8px; margin-top:12px; line-height:1.1; }
-    .ca-kpi-foot { color:#8196B2; font-size:11px; margin-top:7px; }
+    .ca-kpi-value { color:#F4F6FF; font-size:29px; font-weight:800; letter-spacing:-.8px; margin-top:12px; line-height:1.1; }
+    .ca-kpi-foot { color:#91A4C2; font-size:11px; margin-top:7px; }
     .ca-section-head { display:flex; align-items:flex-end; justify-content:space-between; gap:12px; margin:23px 0 12px; }
     .ca-section-title { color:#F2F6FD; font-size:18px; font-weight:750; }
-    .ca-section-note { color:#8298B6; font-size:11px; }
+    .ca-section-note { color:#91A4C2; font-size:11px; }
     .ca-insight-grid { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:12px; margin:0 0 20px; }
-    .ca-insight { background:#121F32; border:1px solid #263B56; border-radius:14px; padding:15px 17px; }
+    .ca-insight { background:#172640; border:1px solid #263B56; border-radius:14px; padding:15px 17px; }
     .ca-insight-label { color:#91A6C1; font-size:11px; font-weight:600; }
     .ca-insight-value { color:#F2F7FF; font-size:20px; font-weight:750; margin-top:6px; }
-    .ca-insight-help { color:#8298B5; font-size:11px; margin-top:3px; }
+    .ca-insight-help { color:#91A4C2; font-size:11px; margin-top:3px; }
     @media(max-width:850px) { .ca-kpi-grid {grid-template-columns:repeat(2,minmax(0,1fr));} .ca-insight-grid {grid-template-columns:1fr;} .ca-title {font-size:28px;} }
     @media(max-width:520px) { .ca-kpi-grid {grid-template-columns:1fr;} .ca-hero {padding:23px 20px;} }
     </style>
@@ -1268,9 +1274,9 @@ if page == "Overview":
 
         # KPI cards
         kpis = [
-            ("TOTAL CUSTOMERS", f"{total_customers:,}", "Customers in this dataset", "♙", "#65B8FF", "rgba(67,145,235,.17)"),
+            ("TOTAL CUSTOMERS", f"{total_customers:,}", "Customers in this dataset", "♙", "#A294FF", "rgba(67,145,235,.17)"),
             ("CHURNED CUSTOMERS", f"{churned:,}", f"{churn_rate:.1f}% of customer base", "↗", "#FF7887", "rgba(240,93,108,.17)"),
-            ("RETAINED CUSTOMERS", f"{retained:,}", f"{retention_rate:.1f}% retention rate", "✓", "#4DD6AD", "rgba(48,190,145,.17)"),
+            ("RETAINED CUSTOMERS", f"{retained:,}", f"{retention_rate:.1f}% retention rate", "✓", "#55D6C2", "rgba(48,190,145,.17)"),
             ("OVERALL CHURN RATE", f"{churn_rate:.1f}%", "Share of customers who left", "◌", "#B69AFF", "rgba(153,112,255,.17)"),
         ]
         cards_html = '<div class="ca-kpi-grid">'
@@ -1327,7 +1333,7 @@ if page == "Overview":
             fig_pie = px.pie(
                 pie_data, names="Customer Status", values="Customers", hole=0.70,
                 color="Customer Status",
-                color_discrete_map={"Churned": "#F06B7A", "Retained": "#42CDA5"}
+                color_discrete_map={"Churned": "#F06B7A", "Retained": "#55D6C2"}
             )
             fig_pie.update_layout(
                 **{
@@ -1341,7 +1347,7 @@ if page == "Overview":
             fig_pie.add_annotation(
                 text=f"<b>{total_customers:,}</b><br><span style='font-size:11px'>customers</span>",
                 x=0.5, y=0.5, showarrow=False,
-                font={"size": 20, "color": "#F4F7FC"}
+                font={"size": 20, "color": "#F4F6FF"}
             )
             st.plotly_chart(fig_pie, use_container_width=True, config={"displayModeBar": False})
 
@@ -1352,7 +1358,7 @@ if page == "Overview":
                 contract_data = contract_data.groupby(["Contract", "Customer Status"]).size().reset_index(name="Customers")
                 fig_contract = px.bar(
                     contract_data, x="Contract", y="Customers", color="Customer Status",
-                    barmode="group", color_discrete_map={"Churned": "#F06B7A", "Retained": "#4389F5"},
+                    barmode="group", color_discrete_map={"Churned": "#F06B7A", "Retained": "#A294FF"},
                     title="Churn by contract type"
                 )
                 fig_contract.update_layout(
@@ -1378,7 +1384,7 @@ if page == "Overview":
             fig_tenure = px.area(
                 tenure_chart, x="Tenure Group", y="Customers", color="Customer Status",
                 markers=True, line_group="Customer Status",
-                color_discrete_map={"Churned": "#F06B7A", "Retained": "#4389F5"},
+                color_discrete_map={"Churned": "#F06B7A", "Retained": "#A294FF"},
                 title="Customer distribution across tenure"
             )
             fig_tenure.update_layout(
@@ -1400,20 +1406,75 @@ if page == "Overview":
 
 elif page == "Analyze Customer":
 
-    st.title("Analyze Customer")
+    # Premium page header: clear purpose, stronger hierarchy, and a visual
+    # identity consistent with the ChurnIQ About page.
+    st.markdown(
+        """
+        <div style="
+            position: relative;
+            overflow: hidden;
+            padding: 34px 38px 30px 38px;
+            margin: 2px 0 10px 0;
+            border: 1px solid rgba(169,111,69,0.30);
+            border-radius: 22px;
+            background: linear-gradient(112deg, #1A2945 0%, #172640 54%, #1B2B49 100%);
+            box-shadow: 0 14px 34px rgba(0, 0, 0, 0.18);
+        ">
+            <div style="
+                display: inline-flex;
+                align-items: center;
+                gap: 8px;
+                padding: 7px 12px;
+                margin-bottom: 17px;
+                border: 1px solid rgba(105, 220, 197, 0.28);
+                border-radius: 999px;
+                background: rgba(145,167,138,0.12);
+                color: #55D6C2;
+                font-size: 12px;
+                font-weight: 800;
+                letter-spacing: 1.5px;
+            ">
+                <span style="font-size: 13px;">✦</span>
+                CUSTOMER RISK ANALYSIS
+            </div>
+            <div style="
+                max-width: 850px;
+                color: #F4F6FF;
+                font-size: clamp(30px, 3.2vw, 44px);
+                line-height: 1.12;
+                font-weight: 850;
+                letter-spacing: -1.3px;
+                margin-bottom: 13px;
+            ">
+                See the signals.<br>
+                <span style="color: #55D6C2;">Understand the risk.</span>
+            </div>
+            <div style="
+                max-width: 760px;
+                color: #C3D0E5;
+                font-size: 16px;
+                line-height: 1.75;
+            ">
+                Build a customer profile and estimate the likelihood of churn
+                using service, contract and billing information. Review the
+                prediction to support more informed retention decisions.
+            </div>
+            <div style="display:flex; flex-wrap:wrap; gap:9px; margin-top:22px;">
+                <span style="padding:7px 12px; border-radius:999px; background:rgba(8,18,34,.25); border:1px solid rgba(169,157,132,.22); color:#D8E2F5; font-size:11px; font-weight:700; letter-spacing:.5px;">CUSTOMER PROFILE</span>
+                <span style="padding:7px 12px; border-radius:999px; background:rgba(8,18,34,.25); border:1px solid rgba(169,157,132,.22); color:#D8E2F5; font-size:11px; font-weight:700; letter-spacing:.5px;">CHURN PROBABILITY</span>
+                <span style="padding:7px 12px; border-radius:999px; background:rgba(8,18,34,.25); border:1px solid rgba(169,157,132,.22); color:#D8E2F5; font-size:11px; font-weight:700; letter-spacing:.5px;">RETENTION INSIGHTS</span>
+            </div>
+        </div>
+        """,
+        unsafe_allow_html=True
+    )
 
     if model is None:
         st.error(f"The Telco Churn model could not be loaded: {model_load_error}")
         st.info("Check that Model/churn_model.pkl and Model/churn_threshold.pkl exist. Custom ML Studio can still be used independently.")
         st.stop()
 
-    st.write(
-        "Enter customer information to predict the likelihood "
-        "of customer churn."
-    )
-
-    st.markdown("---")
-
+    # Keep the customer form visually connected to the hero section.
     with st.form("customer_form"):
 
         st.markdown("### Personal Information")
@@ -1555,32 +1616,33 @@ elif page == "Analyze Customer":
                 help="Enter the customer's current monthly bill amount."
             )
 
-            # Estimate accumulated charges assuming the monthly price stayed constant.
-            total_charges = round(float(tenure) * float(monthly_charges), 2)
-            st.markdown(
-                f"""
-                <div class="billing-estimate-card">
-                    <div class="billing-card-top">
-                        <div>
-                            <div class="billing-eyebrow">LIVE BILLING CALCULATION</div>
-                            <div class="billing-card-title">Estimated Total Charges</div>
-                        </div>
-                        <div class="billing-icon">₹</div>
+        # Keep the estimate OUTSIDE both columns so it spans the full form width.
+        # This is an estimate assuming the monthly price stayed constant.
+        total_charges = round(float(tenure) * float(monthly_charges), 2)
+        st.markdown(
+            f"""
+            <div class="billing-estimate-card billing-estimate-card-full">
+                <div class="billing-card-top">
+                    <div>
+                        <div class="billing-eyebrow">LIVE BILLING CALCULATION</div>
+                        <div class="billing-card-title">Estimated Total Charges</div>
                     </div>
-                    <div class="billing-amount">₹{total_charges:,.2f}</div>
-                    <div class="billing-card-note">Estimated accumulated customer charges</div>
-                    <div class="billing-divider"></div>
-                    <div class="billing-math-row">
-                        <span>{int(tenure)} months</span>
-                        <span class="billing-multiply">×</span>
-                        <span>₹{monthly_charges:,.2f} / month</span>
-                    </div>
-                    <div class="billing-formula">{int(tenure)} × ₹{monthly_charges:,.2f} = ₹{total_charges:,.2f}</div>
-                    <div class="billing-status"><span class="billing-status-dot"></span> AUTOMATICALLY CALCULATED</div>
+                    <div class="billing-icon">₹</div>
                 </div>
-                """,
-                unsafe_allow_html=True
-            )
+                <div class="billing-amount">₹{total_charges:,.2f}</div>
+                <div class="billing-card-note">Estimated accumulated customer charges</div>
+                <div class="billing-divider"></div>
+                <div class="billing-math-row">
+                    <span>{int(tenure)} months</span>
+                    <span class="billing-multiply">×</span>
+                    <span>₹{monthly_charges:,.2f} / month</span>
+                </div>
+                <div class="billing-formula">{int(tenure)} × ₹{monthly_charges:,.2f} = ₹{total_charges:,.2f}</div>
+                <div class="billing-status"><span class="billing-status-dot"></span> AUTOMATICALLY CALCULATED</div>
+            </div>
+            """,
+            unsafe_allow_html=True
+        )
 
         st.markdown("---")
 
@@ -1668,7 +1730,7 @@ elif page == "Analyze Customer":
                 "the service. Consider reviewing their experience."
             )
         else:
-            status_color = "#39C99A"
+            status_color = "#55D6C2"
             status_text = "CUSTOMER RETENTION"
             status_title = "Customer Likely to Stay"
             status_description = (
@@ -1703,7 +1765,7 @@ elif page == "Analyze Customer":
                 f"""
                 <div class="probability-card">
                     <div class="probability-label">CHURN PROBABILITY</div>
-                    <div class="probability-value" style="color:#F16B7B;">{churn_prob:.2f}%</div>
+                    <div class="probability-value" style="color:#D47B69;">{churn_prob:.2f}%</div>
                     <div class="probability-note">Probability of customer leaving</div>
                 </div>
                 """,
@@ -1715,7 +1777,7 @@ elif page == "Analyze Customer":
                 f"""
                 <div class="probability-card">
                     <div class="probability-label">RETENTION PROBABILITY</div>
-                    <div class="probability-value" style="color:#48A0FF;">{stay_prob:.2f}%</div>
+                    <div class="probability-value" style="color:#A294FF;">{stay_prob:.2f}%</div>
                     <div class="probability-note">Probability of customer staying</div>
                 </div>
                 """,
@@ -1739,12 +1801,12 @@ elif page == "Analyze Customer":
                 values="Probability",
                 hole=0.72,
                 color="Outcome",
-                color_discrete_map={"Churn": "#F05D6C", "Stay": "#4389F5"}
+                color_discrete_map={"Churn": "#F05D6C", "Stay": "#A294FF"}
             )
             fig_donut.update_traces(
                 textinfo="none",
                 hovertemplate="%{label}: %{value:.2f}%<extra></extra>",
-                marker=dict(line=dict(color="#141F32", width=4))
+                marker=dict(line=dict(color="#151F35", width=4))
             )
             fig_donut.add_annotation(
                 text=f"<b>{churn_prob:.1f}%</b><br><span style='font-size:11px'>Churn risk</span>",
@@ -1752,9 +1814,9 @@ elif page == "Analyze Customer":
                 font=dict(color="white", size=19)
             )
             fig_donut.update_layout(
-                paper_bgcolor="#141F32",
-                plot_bgcolor="#141F32",
-                font=dict(color="#DCE5F2"),
+                paper_bgcolor="#151F35",
+                plot_bgcolor="#151F35",
+                font=dict(color="#DCE6F8"),
                 showlegend=True,
                 legend=dict(orientation="h", y=-0.12, x=0.5, xanchor="center"),
                 margin=dict(l=10, r=10, t=15, b=35),
@@ -1774,7 +1836,7 @@ elif page == "Analyze Customer":
                 orientation="h",
                 color="Outcome",
                 text="Probability",
-                color_discrete_map={"Churn": "#F05D6C", "Stay": "#4389F5"}
+                color_discrete_map={"Churn": "#F05D6C", "Stay": "#A294FF"}
             )
             fig_bar.update_traces(
                 texttemplate="%{text:.2f}%",
@@ -1783,11 +1845,11 @@ elif page == "Analyze Customer":
                 marker_line_width=0
             )
             fig_bar.update_layout(
-                paper_bgcolor="#141F32",
-                plot_bgcolor="#141F32",
-                font=dict(color="#DCE5F2"),
+                paper_bgcolor="#151F35",
+                plot_bgcolor="#151F35",
+                font=dict(color="#DCE6F8"),
                 showlegend=False,
-                xaxis=dict(title="Probability (%)", range=[0, 112], gridcolor="#293C56", zeroline=False),
+                xaxis=dict(title="Probability (%)", range=[0, 112], gridcolor="#30405E", zeroline=False),
                 yaxis=dict(title="", categoryorder="array", categoryarray=["Stay", "Churn"]),
                 margin=dict(l=15, r=35, t=20, b=40),
                 height=330
@@ -1879,61 +1941,125 @@ elif page == "Prediction History":
 
 elif page == "About":
 
-    st.title("About ChurnIQ")
+    st.markdown("""
+    <style>
+    .about-page { color:#EAF0FC; }
+    .about-hero {
+        position:relative; overflow:hidden; display:grid; grid-template-columns:minmax(0,1.55fr) minmax(190px,.65fr);
+        gap:24px; align-items:center; padding:36px 38px; margin:8px 0 30px;
+        border:1px solid rgba(169,111,69,.32); border-radius:25px;
+        background:radial-gradient(circle at 84% 18%,rgba(145,167,138,.16),transparent 29%),
+                   radial-gradient(circle at 4% 100%,rgba(169,111,69,.18),transparent 36%),
+                   linear-gradient(125deg,#1A2945 0%,#172640 54%,#103344 100%);
+        box-shadow:0 20px 55px rgba(0,0,0,.22);
+    }
+    .about-kicker { display:inline-flex; align-items:center; gap:8px; color:#55D6C2; font-size:12px; font-weight:900; letter-spacing:2px; text-transform:uppercase; }
+    .about-kicker:before { content:''; width:7px; height:7px; border-radius:50%; background:#55D6C2; box-shadow:0 0 12px #55D6C2; }
+    .about-headline { color:#F4F6FF; font-size:clamp(40px,4.8vw,58px); line-height:1.08; font-weight:850; letter-spacing:-1.8px; margin:15px 0 13px; }
+    .about-headline span { background:linear-gradient(90deg,#B9B0FF,#67E0C0); -webkit-background-clip:text; background-clip:text; color:transparent; }
+    .about-subtitle { color:#C1CDE0; font-size:17px; line-height:1.8; max-width:760px; margin:0; }
+    .about-hero-tags { display:flex; flex-wrap:wrap; gap:8px; margin-top:21px; }
+    .about-hero-tag { padding:7px 11px; border:1px solid rgba(135,190,226,.23); border-radius:999px; background:rgba(9,24,43,.30); color:#C7D9EC; font-size:12px; font-weight:750; letter-spacing:.3px; }
+    .about-mark { justify-self:center; width:168px; height:168px; display:flex; flex-direction:column; align-items:center; justify-content:center; border-radius:42px; border:1px solid rgba(122,222,218,.45); background:linear-gradient(145deg,rgba(169,111,69,.22),rgba(145,167,138,.16)); box-shadow:inset 0 1px 25px rgba(255,255,255,.07),0 0 55px rgba(54,183,190,.15); transform:rotate(3deg); }
+    .about-mark strong { color:#A6F0E2; font-size:54px; line-height:1; font-weight:900; letter-spacing:-5px; }
+    .about-mark small { color:#C2DDE7; font-size:9px; letter-spacing:2.4px; font-weight:900; margin-top:12px; }
+    .about-section-head { display:flex; justify-content:space-between; align-items:end; gap:15px; margin:31px 0 13px; }
+    .about-section-kicker { color:#55D6C2; font-size:10px; font-weight:900; letter-spacing:1.8px; text-transform:uppercase; margin-bottom:5px; }
+    .about-section-title { color:#EEF3FF; font-size:26px; line-height:1.25; font-weight:800; letter-spacing:-.4px; }
+    .about-section-desc { color:#94A6C4; font-size:13px; text-align:right; }
+    .about-info-grid { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:12px; margin:14px 0 26px; }
+    .about-info-card { min-height:128px; padding:21px; border-radius:17px; border:1px solid #30405E; background:linear-gradient(145deg,#172640,#111E31); transition:transform .2s ease,border-color .2s ease; }
+    .about-info-card:hover { transform:translateY(-3px); border-color:#4B8CA6; }
+    .about-info-icon { display:flex; align-items:center; justify-content:center; width:36px; height:36px; border-radius:12px; margin-bottom:13px; background:rgba(169,111,69,.13); font-size:17px; }
+    .about-info-label { color:#94A6C4; font-size:11px; letter-spacing:1.3px; font-weight:900; text-transform:uppercase; }
+    .about-info-value { color:#EAF0FC; font-size:16px; font-weight:750; margin-top:8px; line-height:1.5; }
+    .about-capability-grid { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:12px; margin:14px 0 27px; }
+    .about-capability { padding:23px; border:1px solid #30405E; border-radius:17px; background:linear-gradient(155deg,#172640,#121D32); }
+    .about-capability-icon { font-size:21px; margin-bottom:13px; }
+    .about-capability-title { color:#EEF3FF; font-size:17px; font-weight:800; margin-bottom:9px; }
+    .about-capability-copy { color:#AAB9D2; font-size:14px; line-height:1.75; }
+    .about-tech-grid { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:10px; margin:14px 0 27px; }
+    .about-tech { display:flex; align-items:center; gap:11px; padding:12px 14px; border:1px solid #30405E; border-radius:13px; background:#121F33; color:#D8E2F5; font-size:15px; font-weight:700; }
+    .about-tech span { display:inline-flex; align-items:center; justify-content:center; width:32px; height:32px; flex:0 0 32px; border-radius:10px; background:rgba(169,111,69,.13); color:#B9B0FF; font-size:16px; }
+    .about-workflow { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:11px; margin:14px 0 26px; }
+    .about-step { position:relative; padding:21px 19px; border:1px solid #30405E; border-radius:16px; background:linear-gradient(160deg,#172640,#121D32); }
+    .about-step-num { color:#55D6C2; font-size:11px; font-weight:950; letter-spacing:1.6px; }
+    .about-step-title { color:#EEF3FF; font-size:16px; font-weight:800; margin:13px 0 9px; }
+    .about-step-copy { color:#AAB9D2; font-size:14px; line-height:1.75; }
+    .about-principle { display:grid; grid-template-columns:auto 1fr; gap:14px; align-items:start; padding:20px 21px; border-radius:17px; border:1px solid rgba(145,167,138,.28); background:linear-gradient(100deg,rgba(85,101,75,.20),rgba(75,69,54,.18)); margin:22px 0 8px; }
+    .about-principle-icon { width:38px; height:38px; display:flex; align-items:center; justify-content:center; border-radius:12px; background:rgba(145,167,138,.13); color:#55D6C2; font-size:19px; }
+    .about-principle-title { color:#A6F0E2; font-size:16px; font-weight:850; margin-bottom:7px; }
+    .about-principle-copy { color:#C3D0E5; font-size:14px; line-height:1.8; }
+    .about-footer { display:flex; justify-content:space-between; gap:12px; flex-wrap:wrap; padding-top:17px; margin-top:20px; border-top:1px solid #2C3A56; color:#91A4C2; font-size:11px; letter-spacing:1.2px; font-weight:800; text-transform:uppercase; }
+    @media(max-width:950px) { .about-info-grid{grid-template-columns:repeat(2,minmax(0,1fr));} .about-workflow{grid-template-columns:repeat(2,minmax(0,1fr));} .about-hero{grid-template-columns:1fr auto;} }
+    @media(max-width:680px) { .about-hero{grid-template-columns:1fr;padding:27px 23px;} .about-mark{display:none;} .about-capability-grid,.about-tech-grid{grid-template-columns:repeat(2,minmax(0,1fr));} .about-section-desc{display:none;} }
+    @media(max-width:460px) { .about-info-grid,.about-capability-grid,.about-tech-grid,.about-workflow{grid-template-columns:1fr;} }
+    </style>
 
-    st.write(
-        "ChurnIQ is a machine learning-based customer churn "
-        "prediction application."
-    )
+    <div class="about-page">
+      <div class="about-hero">
+        <div>
+          <div class="about-kicker">Customer intelligence · Churn analytics</div>
+          <div class="about-headline">Understand customers.<br><span>Anticipate churn.</span></div>
+          <p class="about-subtitle">ChurnIQ turns customer and service information into a clear churn-risk estimate. Explore customer profiles, review prediction outcomes and use visual insights to better understand the factors surrounding customer retention.</p>
+          <div class="about-hero-tags">
+            <span class="about-hero-tag">CUSTOMER ANALYTICS</span>
+            <span class="about-hero-tag">CHURN PREDICTION</span>
+            <span class="about-hero-tag">VISUAL INSIGHTS</span>
+          </div>
+        </div>
+        <div class="about-mark"><strong>IQ</strong><small>CHURN INSIGHTS</small></div>
+      </div>
 
-    st.markdown("---")
+      <div class="about-section-head">
+        <div><div class="about-section-kicker">01 / The platform</div><div class="about-section-title">ChurnIQ at a glance</div></div>
+        <div class="about-section-desc">A quick introduction to the workspace</div>
+      </div>
+      <div class="about-info-grid">
+        <div class="about-info-card"><div class="about-info-icon">🧭</div><div class="about-info-label">Project</div><div class="about-info-value">Customer Churn Prediction</div></div>
+        <div class="about-info-card"><div class="about-info-icon">✦</div><div class="about-info-label">Application</div><div class="about-info-value">ChurnIQ Analytics Workspace</div></div>
+        <div class="about-info-card"><div class="about-info-icon">📈</div><div class="about-info-label">Core capability</div><div class="about-info-value">Churn probability and retention insights</div></div>
+        <div class="about-info-card"><div class="about-info-icon">🎯</div><div class="about-info-label">Purpose</div><div class="about-info-value">Help explore customer churn risk</div></div>
+      </div>
 
-    st.markdown("### Project Information")
+      <div class="about-section-head">
+        <div><div class="about-section-kicker">02 / What you can explore</div><div class="about-section-title">One workspace. Clearer answers.</div></div>
+        <div class="about-section-desc">Designed around the customer analysis journey</div>
+      </div>
+      <div class="about-capability-grid">
+        <div class="about-capability"><div class="about-capability-icon">👤</div><div class="about-capability-title">Customer profiles</div><div class="about-capability-copy">Review customer details, subscribed services, contract information and billing inputs in one place.</div></div>
+        <div class="about-capability"><div class="about-capability-icon">🧠</div><div class="about-capability-title">Churn risk estimates</div><div class="about-capability-copy">Use the trained machine-learning model to estimate the likelihood that a customer may leave.</div></div>
+        <div class="about-capability"><div class="about-capability-icon">📊</div><div class="about-capability-title">Visual analysis & history</div><div class="about-capability-copy">Explore prediction results, visual breakdowns and previously recorded predictions.</div></div>
+      </div>
 
-    st.write(
-        "**Project:** Customer Churn Prediction"
-    )
+      <div class="about-section-head">
+        <div><div class="about-section-kicker">03 / Technology</div><div class="about-section-title">Built with proven tools</div></div>
+        <div class="about-section-desc">The technologies powering this project</div>
+      </div>
+      <div class="about-tech-grid">
+        <div class="about-tech"><span>🐍</span>Python</div>
+        <div class="about-tech"><span>▦</span>Pandas &amp; NumPy</div>
+        <div class="about-tech"><span>⚙</span>Scikit-learn</div>
+        <div class="about-tech"><span>◈</span>Streamlit</div>
+        <div class="about-tech"><span>▥</span>Plotly</div>
+        <div class="about-tech"><span>💾</span>Joblib</div>
+      </div>
 
-    st.write(
-        "**Application:** ChurnIQ"
-    )
+      <div class="about-section-head">
+        <div><div class="about-section-kicker">04 / The process</div><div class="about-section-title">From customer details to insight</div></div>
+        <div class="about-section-desc">A simple four-step workflow</div>
+      </div>
+      <div class="about-workflow">
+        <div class="about-step"><div class="about-step-num">STEP 01</div><div class="about-step-title">Enter customer details</div><div class="about-step-copy">Provide customer profile, subscribed services, contract and billing information.</div></div>
+        <div class="about-step"><div class="about-step-num">STEP 02</div><div class="about-step-title">Prepare the input</div><div class="about-step-copy">The application's saved preprocessing pipeline prepares the information for the model.</div></div>
+        <div class="about-step"><div class="about-step-num">STEP 03</div><div class="about-step-title">Estimate churn risk</div><div class="about-step-copy">The trained model produces a churn probability from the supplied customer details.</div></div>
+        <div class="about-step"><div class="about-step-num">STEP 04</div><div class="about-step-title">Review the outcome</div><div class="about-step-copy">View the predicted result, probability breakdown and available prediction history.</div></div>
+      </div>
 
-    st.write(
-        "**Model:** Your saved machine learning pipeline"
-    )
-
-    st.write(
-        "**Purpose:** Predict whether a customer is likely "
-        "to leave a service."
-    )
-
-    st.markdown("---")
-
-    st.markdown("### Technology Stack")
-
-    st.write("- Python")
-    st.write("- Pandas and NumPy")
-    st.write("- Scikit-learn")
-    st.write("- Streamlit")
-    st.write("- Plotly")
-    st.write("- Joblib")
-
-    st.markdown("---")
-
-    st.markdown("### How It Works")
-
-    st.write(
-        "1. Enter customer information."
-    )
-
-    st.write(
-        "2. The saved preprocessing and ML pipeline processes the data."
-    )
-
-    st.write(
-        "3. The model calculates the churn probability."
-    )
-
-    st.write(
-        "4. The saved decision threshold determines the prediction."
-    )
+      <div class="about-principle">
+        <div class="about-principle-icon">✧</div>
+        <div><div class="about-principle-title">Built to support better understanding</div><div class="about-principle-copy">ChurnIQ is an analytical and educational decision-support application. Its predictions are estimates based on the model and information provided; they are not guarantees of future customer behaviour or a substitute for business judgement.</div></div>
+      </div>
+      <div class="about-footer"><span>CHURNIQ · CUSTOMER ANALYTICS</span><span>Explore data. Understand risk. Make informed decisions.</span></div>
+    </div>
+    """, unsafe_allow_html=True)
