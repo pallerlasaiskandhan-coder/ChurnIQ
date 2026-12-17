@@ -392,6 +392,112 @@ hr {
 }
 
 
+
+/* ===== PREMIUM BILLING ESTIMATE CARD ===== */
+.billing-estimate-card {
+    position: relative;
+    overflow: hidden;
+    margin-top: 7px;
+    padding: 19px 20px 17px;
+    min-height: 195px;
+    border: 1px solid rgba(82, 164, 222, 0.42);
+    border-radius: 17px;
+    background:
+        radial-gradient(circle at 95% 0%, rgba(50, 190, 170, 0.18), transparent 34%),
+        linear-gradient(135deg, #172D49 0%, #14243B 52%, #102C3A 100%);
+    box-shadow: 0 12px 30px rgba(0, 0, 0, 0.18), inset 0 1px 0 rgba(255,255,255,0.04);
+}
+.billing-card-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+}
+.billing-eyebrow {
+    color: #83C9E9;
+    font-size: 9px;
+    font-weight: 800;
+    letter-spacing: 1.55px;
+}
+.billing-card-title {
+    color: #D9E8F7;
+    font-size: 13px;
+    font-weight: 600;
+    margin-top: 5px;
+}
+.billing-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 39px;
+    height: 39px;
+    border: 1px solid rgba(106, 205, 210, 0.38);
+    border-radius: 12px;
+    color: #83E3D0;
+    font-size: 23px;
+    font-weight: 700;
+    background: rgba(38, 135, 145, 0.17);
+    box-shadow: 0 0 22px rgba(53, 205, 181, 0.10);
+}
+.billing-amount {
+    color: #66E0BD;
+    font-size: clamp(27px, 3vw, 36px);
+    line-height: 1.15;
+    font-weight: 800;
+    letter-spacing: -1.1px;
+    margin-top: 13px;
+    text-shadow: 0 0 22px rgba(74, 220, 183, 0.16);
+}
+.billing-card-note {
+    color: #9FB5CA;
+    font-size: 10px;
+    margin-top: 4px;
+}
+.billing-divider {
+    height: 1px;
+    margin: 13px 0 10px;
+    background: linear-gradient(90deg, rgba(99, 190, 207, 0.38), rgba(99, 190, 207, 0.04));
+}
+.billing-math-row {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    color: #D4E5F3;
+    font-size: 11px;
+    font-weight: 600;
+}
+.billing-multiply {
+    color: #63D9C0;
+    font-size: 14px;
+    font-weight: 800;
+}
+.billing-formula {
+    color: #91A9C2;
+    font-size: 10px;
+    margin-top: 5px;
+}
+.billing-status {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    color: #6BDDBB;
+    font-size: 8px;
+    font-weight: 800;
+    letter-spacing: 1.05px;
+    margin-top: 11px;
+}
+.billing-status-dot {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: #55DDB5;
+    box-shadow: 0 0 10px rgba(85, 221, 181, 0.7);
+}
+@media (max-width: 700px) {
+    .billing-estimate-card { padding: 16px; }
+    .billing-amount { font-size: 29px; }
+}
+
 </style>
 """, unsafe_allow_html=True)
 
@@ -1451,14 +1557,29 @@ elif page == "Analyze Customer":
 
             # Estimate accumulated charges assuming the monthly price stayed constant.
             total_charges = round(float(tenure) * float(monthly_charges), 2)
-            st.metric(
-                "Estimated Total Charges (₹)",
-                f"₹{total_charges:,.2f}",
-                help="Tenure in months × Monthly Charges. This is an estimate, not an actual billing statement."
-            )
-            st.caption(
-                f"Calculation: {int(tenure)} months × ₹{monthly_charges:,.2f} "
-                f"= ₹{total_charges:,.2f}"
+            st.markdown(
+                f"""
+                <div class="billing-estimate-card">
+                    <div class="billing-card-top">
+                        <div>
+                            <div class="billing-eyebrow">LIVE BILLING CALCULATION</div>
+                            <div class="billing-card-title">Estimated Total Charges</div>
+                        </div>
+                        <div class="billing-icon">₹</div>
+                    </div>
+                    <div class="billing-amount">₹{total_charges:,.2f}</div>
+                    <div class="billing-card-note">Estimated accumulated customer charges</div>
+                    <div class="billing-divider"></div>
+                    <div class="billing-math-row">
+                        <span>{int(tenure)} months</span>
+                        <span class="billing-multiply">×</span>
+                        <span>₹{monthly_charges:,.2f} / month</span>
+                    </div>
+                    <div class="billing-formula">{int(tenure)} × ₹{monthly_charges:,.2f} = ₹{total_charges:,.2f}</div>
+                    <div class="billing-status"><span class="billing-status-dot"></span> AUTOMATICALLY CALCULATED</div>
+                </div>
+                """,
+                unsafe_allow_html=True
             )
 
         st.markdown("---")
