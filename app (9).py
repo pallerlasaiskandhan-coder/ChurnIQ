@@ -1441,19 +1441,24 @@ elif page == "Analyze Customer":
 
         with c2:
             monthly_charges = st.number_input(
-                "Monthly Charges",
+                "Monthly Charges (₹)",
                 min_value=0.0,
                 max_value=1000.0,
                 value=70.0,
-                step=1.0
+                step=1.0,
+                help="Enter the customer's current monthly bill amount."
             )
 
-            total_charges = st.number_input(
-                "Total Charges",
-                min_value=0.0,
-                max_value=100000.0,
-                value=840.0,
-                step=1.0
+            # Estimate accumulated charges assuming the monthly price stayed constant.
+            total_charges = round(float(tenure) * float(monthly_charges), 2)
+            st.metric(
+                "Estimated Total Charges (₹)",
+                f"₹{total_charges:,.2f}",
+                help="Tenure in months × Monthly Charges. This is an estimate, not an actual billing statement."
+            )
+            st.caption(
+                f"Calculation: {int(tenure)} months × ₹{monthly_charges:,.2f} "
+                f"= ₹{total_charges:,.2f}"
             )
 
         st.markdown("---")
@@ -1464,92 +1469,61 @@ elif page == "Analyze Customer":
         )
 
     if submitted:
-        # Clear any previous result so invalid input cannot leave a stale report visible.
+        # Clear any previous result before making a new prediction.
         st.session_state.last_prediction = None
 
-        # Telco records with zero tenure should have zero total charges.
-        # Customers with an existing tenure should have positive total charges.
-        if tenure == 0 and total_charges > 0:
-            st.error(
-                "Invalid billing information: a customer with 0 months of tenure "
-                "should have 0 total charges. Please correct the values and try again."
-            )
-            st.stop()
-        elif tenure > 0 and total_charges < monthly_charges:
-            st.error(
-                "Invalid Total Charges: for a customer with existing tenure, "
-                "Total Charges should not be less than one month's Monthly Charges. "
-                "Please enter the correct accumulated billing amount."
-            )
-            st.stop()
-        else:
+        # TotalCharges is calculated from tenure × monthly charges above.
+        customer = pd.DataFrame([{
+            "gender": gender,
+            "SeniorCitizen": senior,
+            "Partner": partner,
+            "Dependents": dependents,
+            "tenure": tenure,
+            "PhoneService": phone,
+            "MultipleLines": multiple_lines,
+            "InternetService": internet,
+            "OnlineSecurity": online_security,
+            "OnlineBackup": online_backup,
+            "DeviceProtection": device_protection,
+            "TechSupport": tech_support,
+            "StreamingTV": streaming_tv,
+            "StreamingMovies": streaming_movies,
+            "Contract": contract,
+            "PaperlessBilling": paperless,
+            "PaymentMethod": payment,
+            "MonthlyCharges": monthly_charges,
+            "TotalCharges": total_charges
+        }])
 
-            customer = pd.DataFrame([{
-                "gender": gender,
-                "SeniorCitizen": senior,
-                "Partner": partner,
-                "Dependents": dependents,
-                "tenure": tenure,
-                "PhoneService": phone,
-                "MultipleLines": multiple_lines,
-                "InternetService": internet,
-                "OnlineSecurity": online_security,
-                "OnlineBackup": online_backup,
-                "DeviceProtection": device_protection,
-                "TechSupport": tech_support,
-                "StreamingTV": streaming_tv,
-                "StreamingMovies": streaming_movies,
+        try:
+            probabilities = model.predict_proba(customer)[0]
+            classes = list(model.classes_)
+            churn_index = classes.index(1)
+            churn_probability = float(probabilities[churn_index])
+
+            prediction = 1 if churn_probability >= threshold else 0
+            status = "Likely to Churn" if prediction == 1 else "Likely to Stay"
+
+            st.session_state.last_prediction = {
+                "status": status,
+                "prediction": prediction,
+                "churn_probability": churn_probability,
+                "stay_probability": 1 - churn_probability,
+                "threshold": threshold
+            }
+
+            st.session_state.prediction_history.append({
+                "Prediction": status,
+                "Churn Probability": round(churn_probability * 100, 2),
+                "Stay Probability": round((1 - churn_probability) * 100, 2),
                 "Contract": contract,
-                "PaperlessBilling": paperless,
-                "PaymentMethod": payment,
-                "MonthlyCharges": monthly_charges,
-                "TotalCharges": total_charges
-            }])
+                "Tenure": tenure,
+                "Monthly Charges": monthly_charges,
+                "Estimated Total Charges": total_charges
+            })
 
-            try:
-
-                probabilities = model.predict_proba(customer)[0]
-
-                classes = list(model.classes_)
-
-                churn_index = classes.index(1)
-                churn_probability = float(
-                    probabilities[churn_index]
-                )
-
-                prediction = (
-                    1 if churn_probability >= threshold else 0
-                )
-
-                status = (
-                    "Likely to Churn"
-                    if prediction == 1
-                    else "Likely to Stay"
-                )
-
-                st.session_state.last_prediction = {
-                    "status": status,
-                    "prediction": prediction,
-                    "churn_probability": churn_probability,
-                    "stay_probability": 1 - churn_probability,
-                    "threshold": threshold
-                }
-
-                st.session_state.prediction_history.append({
-                    "Prediction": status,
-                    "Churn Probability": round(
-                        churn_probability * 100, 2
-                    ),
-                    "Stay Probability": round(
-                        (1 - churn_probability) * 100, 2
-                    ),
-                    "Contract": contract,
-                    "Tenure": tenure,
-                    "Monthly Charges": monthly_charges
-                })
-
-            except Exception as error:
-                st.error(f"Prediction failed: {error}")
+        except Exception as error:
+            st.error(f"Prediction failed: {error}")
 
     # --------------------------------------------------
     # ENHANCED PREDICTION RESULT
